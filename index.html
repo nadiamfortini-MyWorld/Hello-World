@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hello Nadia!</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #f5f5f5;
+            color: #242424;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Left Sidebar */
+        .sidebar {
+            width: 48px;
+            background-color: #f0f0f0;
+            border-right: 1px solid #e0e0e0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 12px;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            color: #616161;
+            font-size: 18px;
+            transition: background-color 0.15s;
+        }
+
+        .sidebar-icon:hover {
+            background-color: #e0e0e0;
+        }
+
+        .sidebar-icon.active {
+            background-color: #e8e8e8;
+            color: #0f6cbd;
+        }
+
+        /* Left Nav Panel */
+        .nav-panel {
+            width: 220px;
+            background-color: #fafafa;
+            border-right: 1px solid #e8e8e8;
+            padding: 16px 0;
+            flex-shrink: 0;
+        }
+
+        .nav-header {
+            padding: 8px 16px 16px;
+            font-size: 14px;
+            font-weight: 600;
+            color: #242424;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-header svg {
+            width: 20px;
+            height: 20px;
+        }
+
+        .nav-item {
+            padding: 8px 16px;
+            font-size: 13px;
+            color: #424242;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: background-color 0.15s;
+            border-left: 3px solid transparent;
+        }
+
+        .nav-item:hover {
+            background-color: #f0f0f0;
+        }
+
+        .nav-item.active {
+            background-color: #eff6fc;
+            border-left-color: #0f6cbd;
+            color: #0f6cbd;
+            font-weight: 600;
+        }
+
+        .nav-item .icon {
+            width: 20px;
+            text-align: center;
+            font-size: 15px;
+        }
+
+        .nav-divider {
+            height: 1px;
+            background-color: #e8e8e8;
+            margin: 8px 16px;
+        }
+
+        .nav-section-label {
+            padding: 12px 16px 4px;
+            font-size: 11px;
+            font-weight: 600;
+            color: #707070;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            background-color: #fff;
+            padding: 8px 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e8e8e8;
+            height: 48px;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .breadcrumb {
+            font-size: 13px;
+            color: #616161;
+        }
+
+        .breadcrumb span {
+            color: #0f6cbd;
+            cursor: pointer;
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .top-bar-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 6px;
+            border: none;
+            background: none;
+            cursor: pointer;
+            color: #616161;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .top-bar-btn:hover {
+            background-color: #f0f0f0;
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #0f6cbd, #b4009e);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Hero Banner */
+        @keyframes gradientShift {
+            0%   { background-position: 0% 50%; }
+            25%  { background-position: 50% 100%; }
+            50%  { background-position: 100% 50%; }
+            75%  { background-position: 50% 0%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f6cbd, #2b88d8, #b4009e, #e3008c, #0078d4, #005a9e, #b4009e);
+            background-size: 300% 300%;
+            animation: gradientShift 12s ease infinite;
+            padding: 48px 40px;
+            color: #fff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -30%;
+            left: 20%;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.03);
+        }
+
+        .hero h1 {
+            font-size: 32px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero p {
+            font-size: 15px;
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+            max-width: 600px;
+            line-height: 1.5;
+        }
+
+        /* Search Bar */
+        .search-container {
+            padding: 20px 40px 0;
+        }
+
+        .search-bar {
+            display: flex;
+            align-items: center;
+            background-color: #fff;
+            border: 1px solid #d1d1d1;
+            border-radius: 8px;
+            padding: 10px 16px;
+            max-width: 600px;
+            gap: 10px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.04);
+        }
+
+        .search-bar:focus-within {
+            border-color: #0f6cbd;
+            box-shadow: 0 0 0 2px rgba(15, 108, 189, 0.15);
+        }
+
+        .search-bar input {
+            border: none;
+            outline: none;
+            flex: 1;
+            font-size: 14px;
+            font-family: inherit;
+            color: #242424;
+        }
+
+        .search-bar input::placeholder {
+            color: #a0a0a0;
+        }
+
+        .search-icon {
+            color: #616161;
+            font-size: 16px;
+        }
+
+        /* Cards Section */
+        .section {
+            padding: 28px 40px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #242424;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .card {
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+
+        .card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-color: #d0d0d0;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .card-icon.blue { background-color: #eff6fc; color: #0f6cbd; }
+        .card-icon.purple { background-color: #f5eafa; color: #881798; }
+        .card-icon.teal { background-color: #e6fcf5; color: #0e7363; }
+        .card-icon.orange { background-color: #fff4e5; color: #c47113; }
+        .card-icon.red { background-color: #fde7e9; color: #c4314b; }
+        .card-icon.green { background-color: #e6f9ed; color: #107c10; }
+
+        .card h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: #242424;
+        }
+
+        .card p {
+            font-size: 13px;
+            color: #616161;
+            line-height: 1.45;
+        }
+
+        /* Quick Links */
+        .quick-links {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 8px;
+        }
+
+        .quick-link {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 20px;
+            font-size: 13px;
+            color: #424242;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s;
+        }
+
+        .quick-link:hover {
+            background-color: #f5f5f5;
+            border-color: #c0c0c0;
+        }
+
+        /* Recommended Section */
+        .rec-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 16px;
+        }
+
+        .rec-card {
+            background-color: #fff;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+            cursor: pointer;
+            transition: box-shadow 0.2s;
+        }
+
+        .rec-card:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .rec-badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .rec-badge.new { background-color: #eff6fc; color: #0f6cbd; }
+        .rec-badge.tip { background-color: #e6f9ed; color: #107c10; }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Icons -->
+    <div class="sidebar">
+        <div class="sidebar-icon active" title="Home">🏠</div>
+        <div class="sidebar-icon" title="Data Map">🗺️</div>
+        <div class="sidebar-icon" title="Data Catalog">📚</div>
+        <div class="sidebar-icon" title="Data Estate">📊</div>
+        <div class="sidebar-icon" title="Settings">⚙️</div>
+    </div>
+
+    <!-- Left Nav Panel -->
+    <nav class="nav-panel">
+        <div class="nav-header">
+            <span>⬡</span> Microsoft Purview
+        </div>
+
+        <div class="nav-item active">
+            <span class="icon">🏠</span> Home
+        </div>
+        <div class="nav-item">
+            <span class="icon">🗺️</span> Data Map
+        </div>
+        <div class="nav-item">
+            <span class="icon">📚</span> Data Catalog
+        </div>
+        <div class="nav-item">
+            <span class="icon">📊</span> Data Estate Insights
+        </div>
+
+        <div class="nav-divider"></div>
+        <div class="nav-section-label">Governance</div>
+
+        <div class="nav-item">
+            <span class="icon">🔒</span> Information Protection
+        </div>
+        <div class="nav-item">
+            <span class="icon">📋</span> Data Loss Prevention
+        </div>
+        <div class="nav-item">
+            <span class="icon">⚖️</span> Compliance Manager
+        </div>
+
+        <div class="nav-divider"></div>
+        <div class="nav-section-label">Risk & Compliance</div>
+
+        <div class="nav-item">
+            <span class="icon">🔍</span> Audit
+        </div>
+        <div class="nav-item">
+            <span class="icon">📂</span> Content Search
+        </div>
+        <div class="nav-item">
+            <span class="icon">⚠️</span> Insider Risk
+        </div>
+        <div class="nav-item">
+            <span class="icon">💬</span> Communication Compliance
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <div class="main">
+
+        <!-- Top Bar -->
+        <div class="top-bar">
+            <div class="top-bar-left">
+                <div class="breadcrumb"><span>Microsoft Purview</span> &rsaquo; Home</div>
+            </div>
+            <div class="top-bar-right">
+                <button class="top-bar-btn" title="Search">🔍</button>
+                <button class="top-bar-btn" title="Notifications">🔔</button>
+                <button class="top-bar-btn" title="Settings">⚙️</button>
+                <button class="top-bar-btn" title="Help">❓</button>
+                <div class="avatar" title="Nadia F">NF</div>
+            </div>
+        </div>
+
+        <!-- Hero Banner -->
+        <div class="hero">
+            <h1>Hello Nadia! 👋</h1>
+            <p>Welcome to your governance and compliance portal. Discover, manage, and protect your organization's data — all in one place.</p>
+        </div>
+
+        <!-- Search -->
+        <div class="search-container">
+            <div class="search-bar">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search solutions, policies, and resources..." />
+            </div>
+        </div>
+
+        <!-- Quick Actions -->
+        <div class="section">
+            <div class="section-title">Quick actions</div>
+            <div class="quick-links">
+                <div class="quick-link">🏷️ Create a sensitivity label</div>
+                <div class="quick-link">📋 Create a DLP policy</div>
+                <div class="quick-link">🗺️ Register a data source</div>
+                <div class="quick-link">🔍 Run a content search</div>
+                <div class="quick-link">📊 View compliance score</div>
+            </div>
+        </div>
+
+        <!-- Solutions Cards -->
+        <div class="section">
+            <div class="section-title">Solutions</div>
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon blue">🗺️</div>
+                    <h3>Data Map</h3>
+                    <p>Automatically scan and classify data across your multi-cloud and on-premises estate.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon purple">📚</div>
+                    <h3>Data Catalog</h3>
+                    <p>Discover trusted data sources with business context, lineage, and glossary terms.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon teal">📊</div>
+                    <h3>Data Estate Insights</h3>
+                    <p>Get a bird's-eye view of your data landscape with actionable governance insights.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon orange">🔒</div>
+                    <h3>Information Protection</h3>
+                    <p>Apply sensitivity labels and encryption to protect data wherever it lives or travels.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon red">📋</div>
+                    <h3>Data Loss Prevention</h3>
+                    <p>Prevent accidental sharing of sensitive data across apps, services, and devices.</p>
+                </div>
+                <div class="card">
+                    <div class="card-icon green">⚖️</div>
+                    <h3>Compliance Manager</h3>
+                    <p>Assess risks, manage controls, and track your compliance journey with guided actions.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recommended for you -->
+        <div class="section">
+            <div class="section-title">Recommended for you</div>
+            <div class="rec-grid">
+                <div class="rec-card">
+                    <div class="card-icon blue">💡</div>
+                    <div>
+                        <span class="rec-badge new">NEW</span>
+                        <h3 style="font-size:14px; font-weight:600; margin-bottom:4px;">AI-powered data classification</h3>
+                        <p style="font-size:13px; color:#616161; line-height:1.45;">Use AI to automatically classify sensitive data across your organization.</p>
+                    </div>
+                </div>
+                <div class="rec-card">
+                    <div class="card-icon green">✅</div>
+                    <div>
+                        <span class="rec-badge tip">TIP</span>
+                        <h3 style="font-size:14px; font-weight:600; margin-bottom:4px;">Improve your compliance score</h3>
+                        <p style="font-size:13px; color:#616161; line-height:1.45;">Complete 3 recommended actions to increase your score by 12 points.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+</body>
+</html>
